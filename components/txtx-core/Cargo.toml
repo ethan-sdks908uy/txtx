@@ -6,7 +6,6 @@ edition = "2021"
 [dependencies]
 hex = "0.4.3"
 daggy = "0.8.0"
-uuid = { version = "1.7.0", features = ["v4"] }
 txtx-addon-kit = { path = "../txtx-addon-kit" }
 getrandom = { version = "0.2", features = ["js"] }
 
