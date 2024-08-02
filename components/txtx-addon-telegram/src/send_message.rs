@@ -27,8 +27,14 @@ lazy_static! {
             telegram_bot_api_token: {
               documentation: "Coming soon",
               typing: Type::string(),
-              optional: true,
+              optional: false,
               interpolable: true
+            },
+            telegram_chat_id: {
+                documentation: "Coming soon",
+                typing: Type::string(),
+                optional: false,
+                interpolable: true
             },
             message: {
                 documentation: "Message to send.",
@@ -76,14 +82,12 @@ impl CommandImplementation for TelegramSendMessage {
 
     fn run_execution(
         _construct_id: &ConstructDid,
-        spec: &CommandSpecification,
+        _spec: &CommandSpecification,
         args: &ValueStore,
-        defaults: &AddonDefaults,
+        _defaults: &AddonDefaults,
         _progress_tx: &txtx_addon_kit::channel::Sender<BlockEvent>,
     ) -> CommandExecutionFutureResult {
         let args = args.clone();
-        let spec = spec.clone();
-        let defaults = defaults.clone();
 
         let telegram_chat_id: i64 = args
             .get_expected_uint("telegram_chat_id")?
